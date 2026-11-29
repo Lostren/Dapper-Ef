@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/Itens da solução/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Loja.Dominio/Loja.Dominio.csproj" />
+    <Project Path="src/Loja.Dados.EF/Loja.Dados.EF.csproj" />
+    <Project Path="src/Loja.Dados.Dapper/Loja.Dados.Dapper.csproj" />
+    <Project Path="src/Loja.Demo/Loja.Demo.csproj" />
+    <Project Path="src/Loja.Desktop/Loja.Desktop.csproj" />
+    <Project Path="src/Loja.Benchmarks/Loja.Benchmarks.csproj" />
+    <Project Path="src/Loja.Testes/Loja.Testes.csproj" />
+  </Folder>
+</Solution>

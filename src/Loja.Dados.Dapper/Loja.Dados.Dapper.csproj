@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Depende só do domínio: o lado Dapper não conhece o EF -->
+    <ProjectReference Include="..\Loja.Dominio\Loja.Dominio.csproj" />
+  </ItemGroup>
+
+</Project>

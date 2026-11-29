@@ -1,0 +1,5 @@
+<!-- Sem StartupUri: a janela é criada em App.xaml.cs, que monta as dependências. -->
+<Application x:Class="Loja.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+</Application>
