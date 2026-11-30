@@ -12,13 +12,7 @@ Projeto de demonstração do seminário. As mesmas operações são implementada
 ## Primeiros passos (uma vez só)
 
 1. Abra `DapperVsEf.slnx` no Visual Studio e compile (**Ctrl+Shift+B**). Os pacotes NuGet são baixados sozinhos.
-2. Crie a migration inicial. Abra **Ferramentas → Gerenciador de Pacotes do NuGet → Console do Gerenciador de Pacotes**, escolha **Loja.Dados.EF** em *Projeto padrão* e rode:
-
-   ```powershell
-   Add-Migration Inicial -StartupProject Loja.Demo
-   ```
-
-   Isso cria a pasta `Migrations` dentro de `Loja.Dados.EF`. A migration não vem pronta de propósito: ela é gerada pela ferramenta, como num projeto real.
+2. A migration inicial já vem no repositório, em `Loja.Dados.EF/Migrations`. Na primeira execução, o programa cria o banco a partir dela.
 3. Clique com o botão direito em **Loja.Demo → Definir como Projeto de Inicialização** e aperte **F5**. Na primeira execução, o banco é criado e recebe os dados de exemplo (10.000 clientes, 50.000 pedidos, 200.000 itens). Leva cerca de 15 segundos num Intel Core 7 240H e pode demorar mais em máquinas mais lentas.
 4. Rode os testes (**Teste → Gerenciador de Testes → Executar Todos os Testes**). Eles confirmam que EF e Dapper devolvem o mesmo conteúdo antes de qualquer medição. Se o Windows bloquear os testes (Smart App Control), rode-os pelo terminal com `dotnet run --project src/Loja.Testes`.
 5. No Demo, escolha a opção **2** e confira que o SQL gerado pelo EF usa um parâmetro. O `ToQueryString()` do SQLite mostra o valor do parâmetro numa linha `.param set @cidade 'Curitiba'`, antes da consulta. O que importa é a linha do `WHERE` usar `@cidade` (`WHERE "c"."Cidade" = @cidade`), e não o valor `'Curitiba'` escrito direto. Os benchmarks dependem disso para comparar EF e Dapper em condições iguais.
@@ -27,7 +21,6 @@ Sem o Visual Studio, pelo terminal, na pasta da solução:
 
 ```bash
 dotnet tool install --global dotnet-ef --version "10.*"
-dotnet ef migrations add Inicial --project src/Loja.Dados.EF --startup-project src/Loja.Demo
 dotnet run --project src/Loja.Demo
 dotnet test
 ```
@@ -131,7 +124,7 @@ Na próxima execução, o banco é recriado do zero.
 
 | Sintoma | O que fazer |
 | --- | --- |
-| "Nenhuma migration encontrada" | Faltou o passo 2 dos primeiros passos (`Add-Migration Inicial`) |
+| "Nenhuma migration encontrada" | Confira se a pasta `src/Loja.Dados.EF/Migrations` veio junto com o projeto |
 | O EF avisa que o modelo tem mudanças pendentes | O modelo mudou e falta uma migration. É o esperado no passo 3 da cena do refactor |
 | O programa fica parado em "Preparando o banco" depois de ter sido fechado à força | Feche tudo e apague os arquivos do banco (`loja.db`, `-wal` e `-shm`); na próxima execução ele é recriado |
 | Os testes não rodam e aparece "An Application Control policy has blocked this file" | O Smart App Control do Windows bloqueou os testes. Rode-os com `dotnet run --project src/Loja.Testes` |
